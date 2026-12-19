@@ -62,7 +62,7 @@ article p{color:var(--muted);line-height:1.6;font-size:16px}
 .project-links a,.more a,.all,footer a{gap:8px;font-weight:600;font-size:14px}
 .project-links a,.more a{color:var(--blue);position:relative}
 .project-links{margin-top:14px}
-.project-links a:hover,.more a:hover,.all:hover{text-decoration:underline;text-underline-offset:4px}
+.project-links a:hover,.more a:hover{text-decoration:underline;text-underline-offset:4px}
 .all{width:fit-content;margin:52px auto 0;border-bottom:1px solid;padding-bottom:4px;font-size:16px}
 #about{display:grid;grid-template-columns:1fr 2fr;padding:66px 0 80px}
 #about p{max-width:670px;font-size:19px;line-height:1.65;letter-spacing:-.014em;margin-bottom:18px}
