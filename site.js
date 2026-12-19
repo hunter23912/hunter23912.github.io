@@ -15,6 +15,7 @@ function updateMotion() {
 function language(zh) {
   chinese = zh
   document.documentElement.lang = zh ? 'zh-CN' : 'en'
+  document.title = zh ? 'Jianghao Wang · 脑电研究与软件项目' : 'Jianghao Wang — EEG research & software'
   button.textContent = zh ? 'EN' : '中文'
   button.lang = zh ? 'en' : 'zh-CN'
   button.setAttribute('aria-label', zh ? 'Switch to English' : '切换至中文')
@@ -82,7 +83,7 @@ function draw(time) {
       const ripple = sin(x*28+z*7-time)*14 + sin(x*13-z*8+time*.6)*15
       const h = peak*103*wave + ripple*(.18+.82*sin(PI*x)) + 2.6*sin(65*x-z*9-time)
       const u = 18 + x*420 + (1-z)*94
-      const v = 135 + z*131 + x*43 - h
+      const v = 144 + z*123 + x*43 - h*.94
       if(i) ctx.lineTo(u,v)
       else ctx.moveTo(u,v)
     }
@@ -112,4 +113,6 @@ motion.onclick = () => {
 }
 document.addEventListener('visibilitychange', sync)
 draw(0)
-new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() }).observe(canvas)
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() }).observe(canvas)
+} else sync()
